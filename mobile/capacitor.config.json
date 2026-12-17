@@ -1,0 +1,7 @@
+{
+  "appId": "net.seerah.game",
+  "appName": "السيرة",
+  "webDir": "www",
+  "backgroundColor": "#120a05",
+  "android": { "allowMixedContent": false, "captureInput": true }
+}

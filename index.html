@@ -306,4 +306,4 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 
 <footer><button id="close">رجوع <kbd>Esc</kbd></button><span class="keys"><kbd>Q</kbd><kbd>E</kbd> تغيير القسم</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd> تنقل</span><span class="keys"><kbd>→</kbd><kbd>←</kbd> تعديل</span><button id="reset">رجّع إعدادات هذا القسم</button><p id="say" role="status"></p></footer></div>
 <p id="err" hidden>ما قدرنا نشغّل المشهد في هذا المتصفح. المتصفح المناسب: Chrome على الكمبيوتر، مع تحديث الصفحة.</p>
 <script src="models.js"></script><script src="game.js"></script>
-<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:'&&location.hostname!=='localhost')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
