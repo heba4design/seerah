@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السيرة</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="السيرة"><meta name="theme-color" content="#120a05">
+<meta name="claude:search" content="لعبة ثلاثية الأبعاد من منظور الشخص الأول في حي متخيَّل من مكة عام الفيل. يختار اللاعب أنثى أو ذكرًا، ويعيش يومًا من العمل: الماء والرحى والحطب والسوق، ثم يسمع خبر مولد النبي ﷺ من الأحاديث الصحيحة. التقدم محفوظ.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri+Quran&family=El+Messiri:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--sand:#f0e5d2;--ink:#1a100a;--dim:#c4b39a;--line:#f0e5d226;--clay:#d9572f;--gold:#ffd58a;--night:#120a05;--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Cpath d='M0 .75h36M0 13.25h36' stroke='%23e6cf9f' stroke-width='1.5'/%3E%3Cpath d='M4 10.5L9 3.5l5 7z' fill='%23e6cf9f'/%3E%3Cpath d='M27 3l4.5 4L27 11l-4.5-4z' fill='%23d9572f'/%3E%3C/svg%3E");--kufi:"El Messiri","IBM Plex Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#140c07;color:var(--sand);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+#lid i{position:fixed;left:-10%;width:120%;height:56%;background:#0b0603;pointer-events:none;transition:transform .65s ease-in}
+#lid i:first-child{top:0;border-radius:0 0 50% 50%/0 0 12% 12%}#lid i:last-child{bottom:0;border-radius:50% 50% 0 0/12% 12% 0 0}
+#lid i:first-child{transform:translateY(-105%)}#lid i:last-child{transform:translateY(105%)}.shut #lid i{transform:none!important}.go #lid i{transition:transform 2.8s cubic-bezier(.6,0,.15,1)}
+#dot{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;opacity:.45;pointer-events:none;box-shadow:0 0 3px #0008;transition:all .18s}
+#dot.on{width:22px;height:22px;margin:-11px;background:#fff0;border:2px solid #fff;opacity:.9}#dot.off{opacity:0}
+#hint{position:fixed;left:50%;top:calc(50% + 34px);transform:translateX(-50%);width:max-content;max-width:min(360px,80vw);text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 3px #000c,0 0 12px #000a;opacity:0;transition:opacity .18s}#hint.on{opacity:1}#hint b{display:block;font-weight:600;font-size:17px;line-height:1.8}#hint small{display:block;font-size:13px;line-height:1.7;text-wrap:balance}[data-notes=false] #hint small{display:none}#hint kbd,#task kbd,footer kbd,.skip kbd{background:var(--sand);color:var(--ink);border:0;text-shadow:none;box-shadow:0 2px 0 #a08c6a}#hint kbd{min-width:28px;height:26px;padding:0 7px;font-size:14px;margin:0 4px;vertical-align:middle}
+#joy{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff5;pointer-events:none;opacity:0;transition:opacity .2s}#joy.on{opacity:1}#joy i{position:absolute;inset:33px;border-radius:50%;background:#fff6}
+#gear{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;opacity:.28;color:#fff;display:grid;place-items:center}#gear:hover,#gear:focus-visible{opacity:.9}
+@media(hover:hover){#gear{opacity:0}}
+#c{opacity:0;transition:opacity 1.2s}.ready #c{opacity:1}
+#start{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);padding:max(26px,env(safe-area-inset-top)) max(clamp(22px,6.5vw,120px),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(clamp(22px,6.5vw,120px),env(safe-area-inset-left));color:var(--sand);background:linear-gradient(to top,#120a05e0,#120a0500 34%),linear-gradient(to left,#120a05f2,#120a05c2 26%,#120a0500 62%);transition:opacity .5s}
+.shut #start,.go #start,.setting #start{opacity:0;pointer-events:none}
+.side{align-self:center;justify-self:start;width:min(400px,100%)}
+#start h1{font:700 clamp(72px,9.5vw,132px)/1.1 var(--kufi);margin:0;text-shadow:0 4px 40px var(--night)}
+.band{display:block;height:14px;width:252px;max-width:100%;margin:16px 0 18px;background:var(--band) right/36px 14px repeat-x}
+.lead{margin:0 0 26px;font:500 20px/1.6 var(--kufi);color:#e6d3ad;text-wrap:balance}
+.opts{display:grid;gap:2px}.opts[hidden]{display:none!important}.opts p{margin:0 0 14px;font-size:18px;line-height:1.75;text-wrap:pretty}
+.opts button{display:flex;align-items:center;min-height:54px;padding:4px 18px;font:600 23px/1.3 var(--kufi);text-align:right;color:var(--sand);text-shadow:0 1px 8px #120a05b0}
+.opts button::before{content:"";width:9px;height:9px;margin-left:14px;background:var(--clay);transform:rotate(45deg) scale(0);transition:transform .18s;flex:none}
+.opts button:focus,.opts button:hover{background:var(--sand);color:var(--ink);text-shadow:none;outline:0}.opts button:focus::before,.opts button:hover::before{transform:rotate(45deg)}.opts button:disabled{opacity:.35;cursor:default}
+#hk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:15px;color:#e6d3ad}#hk span{display:flex;align-items:center;gap:8px}#hk kbd{min-width:26px;height:25px;padding:0 7px;font-size:13px}#hk i{display:flex;gap:4px;direction:ltr;font-style:normal}
+#tk{display:none;font-size:15px;color:#e6d3ad;max-width:380px}@media(pointer:coarse){#hk{display:none!important}#tk{display:block}}
+#start.picking{background:linear-gradient(to top,#120a05f2,#120a0500 46%)}#start.picking .side{align-self:end;justify-self:center;width:min(660px,100%);text-align:center}.picking .name,.picking #hk,.picking #tk{display:none!important}
+#pick{grid-template-columns:1fr 1fr;gap:6px 14px}#pick p,#pick .back{grid-column:1/-1}#pick p{font:600 27px/1.5 var(--kufi);margin:0 0 8px}#pick button{justify-content:center;min-height:62px;font-size:26px;background:#120a05b8}#pick .back{min-height:46px;font-size:18px;background:none}#pick button:focus,#pick button:hover{background:var(--sand)}
+#start.listing{background:#120a05e6;grid-template-rows:minmax(0,1fr)}.listing .name,.listing #hk,.listing #tk,.listing #load{display:none!important}.listing .side{width:min(1080px,100%);height:100%;align-self:stretch;justify-self:center}
+#stages{height:100%;grid-template:auto minmax(0,1fr) auto/minmax(220px,300px) minmax(0,1fr);gap:0 clamp(20px,4vw,64px)}#stages>header{grid-column:1/-1;border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:10px}#stages h2{font:600 34px/1.4 var(--kufi);margin:0}#stages header p{margin:0;font-size:16px;color:var(--dim)}
+#dayl,#days{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f0e5d266 #0000;padding-left:12px}#stages :is(#dayl,#days) button::before{display:none}#dayl button{width:100%;min-height:46px;padding:2px 14px;font:500 18px/1.4 var(--kufi);color:var(--dim);border-bottom:1px solid var(--line)}#dayl button:not([aria-selected=true]):is(:hover,:focus){background:none;color:#fff}#dayl button[aria-selected=true]{background:var(--sand);color:var(--ink);text-shadow:none}#dayl button:disabled{opacity:.36}
+#days h3{margin:2px 0 10px;font:600 30px/1.5 var(--kufi);color:var(--sand)}#days section div{display:grid}#days button{min-height:50px;padding:4px 14px;font:400 18px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;border-bottom:1px solid var(--line)}#days button:disabled{opacity:.36;background:none;color:var(--sand)}
+#stages>.back{grid-column:1/-1;justify-self:start;min-height:46px;margin-top:12px;font-size:18px}
+.big{min-width:210px;min-height:56px;padding:10px 30px;background:var(--sand);color:var(--ink);font:600 21px/1.2 var(--kufi)}.big:hover{background:#fff3d9}.big:focus-visible{outline-color:#fff}
+#task{position:fixed;top:0;right:0;width:max-content;max-width:min(480px,66vw);padding:max(22px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) 34px 130px;text-align:right;background:radial-gradient(100% 100% at 100% 0,#120a05b8,#120a0585 40%,#120a0530 72%,#120a0500);font-size:16.5px;font-weight:500;line-height:1.65;color:#fff;text-shadow:0 1px 3px #000c;opacity:0;transition:opacity .4s;pointer-events:none;text-wrap:pretty}#task.on{opacity:1}#task b{display:flex;align-items:center;gap:9px;font:600 14px/1.7 var(--kufi);color:var(--gold)}#task b::before{content:"";width:8px;height:8px;background:var(--clay);transform:rotate(45deg);flex:none}#task.new b::before{animation:beat .9s ease-in-out 3}@keyframes beat{50%{transform:rotate(45deg) scale(1.9)}}#task small{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12.5px;font-weight:400;color:#eadcc0}#task kbd{min-width:20px;height:19px;padding:0 5px;font-size:11.5px}@media(pointer:coarse){#task{padding-top:62px}#task small{display:none}}
+#mark{position:fixed;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .4s;pointer-events:none}#mark.on{opacity:1}#mark svg{position:absolute;overflow:visible;filter:drop-shadow(0 1px 3px #000b)}#mark .pin{left:-15px;top:-40px;width:30px;height:40px;animation:bob 1.6s ease-in-out infinite}#mark .way{left:-17px;top:-17px;width:34px;height:34px;display:none}#mark.off .pin{display:none}#mark.off .way{display:block}#mark b{position:absolute;top:5px;left:-60px;width:120px;text-align:center;font-weight:600;font-size:14px;line-height:1.4;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000b}#mark.off b{top:20px}@keyframes bob{50%{transform:translateY(-5px)}}
+#ring{--p:0deg;position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:conic-gradient(#fff var(--p),#ffffff40 0);-webkit-mask:radial-gradient(closest-side,#0000 82%,#000 84%);mask:radial-gradient(closest-side,#0000 82%,#000 84%);opacity:0;pointer-events:none}#ring.on{opacity:1}
+#fade{position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#cap{--k:1;--bg:.8;position:fixed;z-index:31;inset:auto 0 max(3.5vh,16px);margin:auto;width:fit-content;max-width:min(calc(760px*var(--k) + 100px),96vw);padding:12px clamp(20px,5vw,84px) 14px;text-align:center;color:#fff;text-shadow:0 1px 2px #000d,0 0 9px #000b;opacity:0;transition:opacity .3s;pointer-events:none}#cap::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--night);opacity:var(--bg);-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}#cap.on{opacity:1}.paused #cap{opacity:0}#cap b{display:block;font-weight:500;font-size:calc(clamp(17px,1.65vw,23px)*var(--k));line-height:1.75;text-wrap:balance}#cap i{display:block;font:600 .78em/1.6 var(--kufi);color:var(--gold)}#cap p{margin:4px 0 0;font-size:calc(clamp(15px,1.3vw,18px)*var(--k));line-height:1.7;display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}#cap em{font-style:normal;font-weight:600;color:var(--gold)}#cap small{display:block;font-size:calc(14px*var(--k));color:#eadcc0;margin-top:4px}#cap q{display:block;quotes:none;font-size:calc(clamp(14px,1.2vw,17px)*var(--k));line-height:1.7;color:#f3e6c8;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff22}
+[data-subs=s] #cap{--k:.86}[data-subs=l] #cap{--k:1.2}[data-subs=x] #cap{--k:1.42}[data-subbg=none] #cap{--bg:0}[data-subbg=strong] #cap{--bg:.96}[data-subname=false] #cap i{display:none}[data-gloss=false] #cap p{display:none}
+#intro,#fin{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:24px;text-align:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}#intro.on,#fin.on{opacity:1;visibility:visible;transition-delay:0s}#intro p{margin:0;max-width:600px;font:500 clamp(20px,2.4vw,26px)/1.9 var(--kufi);text-wrap:balance}
+#aya{position:fixed;inset:0;z-index:29;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;background:#120a05e0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}#aya.on{opacity:1;visibility:visible;transition:opacity 1s}#aya p{margin:0;max-width:30em;font:500 clamp(19px,2.2vw,25px)/1.7 var(--kufi);color:#e6cf9f;text-wrap:balance}#aya blockquote{margin:0;max-width:22em;font:400 clamp(30px,4vw,48px)/2.1 'Amiri Quran','Amiri',serif;color:#fff6e4;text-wrap:balance}#aya small{font-size:15px;color:var(--dim)}#aya .t{max-width:38em;font:400 clamp(16px,1.6vw,20px)/1.9 var(--f,inherit);color:#f3e6cd}#aya .t b{display:block;font:600 16px/1.6 var(--kufi);color:#ffd98a}#aya blockquote,#aya small,#aya .a,#aya .t{opacity:0;transition:opacity 1s}#aya.v blockquote,#aya.v small,#aya.z .a,#aya.z .t{opacity:1}
+#part{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:0;padding:24px 24px 15vh;text-align:center;background:var(--night);opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}#part.on{opacity:1;visibility:visible;transition:opacity .6s}#part small{font:500 22px/1.6 var(--kufi);color:#e6cf9f}#part h2{margin:0;font:700 clamp(56px,9vw,120px)/1.35 var(--kufi);text-wrap:balance}#part .band{margin:8px 0 22px;width:324px;clip-path:inset(0 50%)}#part.on .band{clip-path:inset(0);transition:clip-path 1.8s .5s cubic-bezier(.2,.7,.2,1)}#part p{margin:0;max-width:30em;font:500 clamp(20px,2.2vw,27px)/1.7 var(--kufi);color:var(--sand);text-wrap:balance}.skip{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:26px;padding:0 18px;font-weight:500;color:var(--dim)}.skip:hover{color:var(--sand)}.skip kbd{height:25px;font-size:12px}@media(pointer:coarse){.skip kbd{display:none}}[hidden]{display:none!important}
+#fin{background:#120a05f0;grid-template:auto minmax(0,1fr) auto/minmax(220px,340px) minmax(0,720px);place-content:stretch center;justify-items:stretch;align-items:start;gap:0 clamp(28px,6vw,96px);padding:clamp(24px,9vh,96px) clamp(20px,6vw,96px) clamp(20px,6vh,60px);text-align:right}#fin .band{margin:12px 0 18px}#fin>header{grid-area:1/1/3/2}#finD{margin:0;font:500 20px/1.5 var(--kufi);color:#e6cf9f}#fin h2{font:700 clamp(38px,4.6vw,64px)/1.35 var(--kufi);margin:0}#fin header p:last-child{margin:0;color:var(--dim);font-size:15.5px;line-height:1.8;text-wrap:pretty}#fin>section{grid-area:1/2/4/3;height:100%;min-height:0;display:flex;flex-direction:column}#fin h3{margin:0;padding-bottom:10px;font:600 22px/1.5 var(--kufi);border-bottom:1px solid var(--line)}#finL{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f0e5d266 #0000;padding-left:14px}#fin ul{list-style:none;margin:0;padding:0}#fin li{padding:11px 2px;border-bottom:1px solid var(--line);font-size:18px;line-height:1.65}#fin li a{display:block;width:fit-content;color:#e6cf9f;font-size:15px;text-underline-offset:5px;text-decoration-color:#e6cf9f66;padding:2px 0}#fin li a:hover{color:#fff}#fin .big{grid-area:3/1;justify-self:start}
+@media(max-width:860px){#fin{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:12px}#fin>header{grid-area:1/1}#fin>section{grid-area:2/1}#fin .big{grid-area:3/1;width:100%}#fin .band{margin:6px 0}#fin h2{font-size:30px}#fin header p:last-child{font-size:13.5px;line-height:1.6}#fin li{font-size:16px;padding:8px 2px}}
+#todo{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:44px;padding:0 14px;color:#fff;font-weight:500;opacity:.6;text-shadow:0 1px 3px #000}@media(hover:hover){#todo{display:none}}#load{width:190px;height:4px;background:#ead9b82e;border-radius:4px;overflow:hidden}#bar{height:100%;width:0;background:var(--sand);transition:width .3s}.ready #load{display:none}
+#menu{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,620px) minmax(0,1fr);gap:0 clamp(28px,5vw,96px);padding:max(28px,env(safe-area-inset-top)) max(clamp(18px,5vw,88px),env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(clamp(18px,5vw,88px),env(safe-area-inset-left));background:linear-gradient(to top,#120a05e6,#120a0500 42%),linear-gradient(to left,#120a05f5,#120a05db 46%,#120a0526 78%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#menu.on{opacity:1;visibility:visible;transition-delay:0s}
+#menu header{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 44px;border-bottom:1px solid var(--line);margin-bottom:14px}
+#menu h2{font:600 34px/1.3 var(--kufi);margin:0}
+nav{display:flex;gap:clamp(4px,1.6vw,26px)}
+nav button{min-height:54px;padding:0 10px;font:500 20px/1 var(--kufi);color:var(--dim);border-bottom:3px solid #0000;margin-bottom:-1px}nav button:hover{color:var(--sand)}nav button[aria-selected=true]{color:var(--sand);border-color:var(--sand)}
+#list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#f0e5d266 #0000;padding-left:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);align-items:center;gap:16px;min-height:50px;padding:0 16px;border-bottom:1px solid var(--line);font-size:17px;cursor:default}
+.row.sel{background:var(--sand);color:var(--ink);border-color:#0000}.row :focus-visible{outline:0}
+.row>button,.cyc{min-height:44px;font-weight:500}.row>button{justify-self:end;text-align:left;width:100%}
+.cyc{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}.cyc button{height:44px;font-weight:500}.cyc svg{display:block;margin:auto;opacity:.6}.cyc button:hover svg{opacity:1}
+.sl{display:grid;grid-template-columns:1fr 74px;gap:12px;align-items:center}.sl output{text-align:left;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;color:inherit;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to left,currentColor var(--f,50%),color-mix(in srgb,currentColor 28%,transparent) 0)}input[type=range]::-moz-range-track{height:3px;background:linear-gradient(to left,currentColor var(--f,50%),color-mix(in srgb,currentColor 28%,transparent) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:22px;margin-top:-9.5px;background:currentColor;border:0;border-radius:1px}input[type=range]::-moz-range-thumb{width:8px;height:22px;background:currentColor;border:0;border-radius:1px}
+kbd{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 9px;font:600 14px/1 "IBM Plex Sans Arabic",Tahoma,sans-serif;border:1.5px solid currentColor;border-radius:4px;unicode-bidi:isolate;white-space:nowrap}
+.cap kbd{background:var(--clay);border-color:var(--clay);color:#1a0a04}
+#info{align-self:end;padding-bottom:22px;max-width:460px}#info h3{font:600 27px/1.35 var(--kufi);margin:0 0 6px}#info p{margin:0;font-size:17px;color:var(--sand);text-wrap:pretty}
+#kb{direction:ltr;display:grid;gap:5px;margin-top:20px;max-width:420px}#kb div{display:flex;gap:5px}#kb i{flex:1;height:30px;display:grid;place-items:center;font:500 13px/1 "IBM Plex Sans Arabic",sans-serif;border:1px solid #f0e5d233;border-radius:3px;color:#f0e5d288}#kb i.w{flex:1.8}#kb i.sp{flex:6}#kb i.b{border-color:var(--sand);color:var(--sand)}#kb i.s{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+#menu footer{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 30px;border-top:1px solid var(--line);padding-top:10px}
+#menu footer button{min-height:44px;display:flex;align-items:center;gap:10px;font-weight:500;color:var(--dim)}#menu footer button:hover,#menu footer button:focus-visible{color:var(--sand)}#close{color:var(--sand)!important}
+#say{margin:0 auto 0 0;font-weight:500;min-height:26px}#txt{width:100%;height:110px;margin-top:10px;background:#0004;border:1px solid var(--line);padding:8px;font-size:16px}
+@media(max-width:860px){#menu{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);background:#120a05eb;padding-top:max(14px,env(safe-area-inset-top))}#list{padding-left:0}#info{max-width:none;padding:10px 0 12px;min-height:96px;align-self:start}#info h3{font-size:19px;margin:0}#info p{font-size:15px;line-height:1.5}#kb{display:none}#menu h2{font-size:26px}nav{width:100%;justify-content:space-between}nav button{font-size:18px;min-height:46px;padding:0 6px}.row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;padding:0 10px;font-size:16px}.sl{grid-template-columns:1fr 62px;gap:8px}#say{order:3;width:100%;min-height:0}}
+@media(max-height:520px){#menu{padding-top:8px;padding-bottom:8px}#menu header{margin-bottom:6px}#menu h2{font-size:22px}nav{width:auto}nav button{min-height:44px;font-size:17px}.row{min-height:46px}#info{display:none}#say{order:0;width:auto}}
+#pause{position:fixed;inset:0;display:grid;padding:max(26px,env(safe-area-inset-top)) max(clamp(22px,6.5vw,120px),env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(clamp(22px,6.5vw,120px),env(safe-area-inset-left));background:linear-gradient(to left,#120a05f5,#120a05d1 30%,#120a0552 72%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}#pause.on{opacity:1;visibility:visible;transition-delay:0s}#pause h2{margin:0;font:700 clamp(46px,5.6vw,80px)/1.3 var(--kufi);text-wrap:balance}#pause .band{margin:10px 0 16px}#pT{margin:0;font:600 15px/1.7 var(--kufi);color:var(--gold)}#pK{margin:0 0 26px;font-size:18px;line-height:1.7;text-wrap:pretty}.paused :is(#task,#mark,#hint,#dot,#ring,#todo){opacity:0!important}
+#demo{--k:1;--bg:.55;position:relative;z-index:0;margin-top:20px;padding:12px 18px 14px;text-align:center;color:#fff;text-shadow:0 1px 2px #000d}#demo::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;opacity:var(--bg)}#demo b{display:block;font-weight:500;font-size:calc(19px*var(--k));line-height:1.75}#demo i{display:block;font:600 .78em/1.6 var(--kufi);color:var(--gold)}#demo em{font-style:normal;font-weight:600;color:var(--gold)}#info #demo p{font-size:calc(16px*var(--k));margin-top:4px}[data-subs=s] #demo{--k:.86}[data-subs=l] #demo{--k:1.2}[data-subs=x] #demo{--k:1.42}[data-subbg=none] #demo{--bg:0}[data-subbg=strong] #demo{--bg:.9}[data-subname=false] #demo i{display:none}[data-gloss=false] #demo p{display:none}
+.keys{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:15px}#menu footer kbd{min-width:27px;height:26px;padding:0 7px;font-size:13px}@media(pointer:coarse),(max-width:1000px){.keys,#menu footer kbd{display:none}}
+@media(max-width:860px){.opts button{min-height:48px;font-size:20px}#start h1{font-size:60px}#stages{grid-template-columns:minmax(112px,34vw) minmax(0,1fr);gap:0 12px}#stages h2{font-size:24px}#stages header p{font-size:14px}#dayl button,#days button{font-size:15.5px;padding:2px 8px}#days h3{font-size:20px}}
+@media(max-height:520px){#start{padding-top:12px;padding-bottom:12px}#start h1{font-size:44px}.name .band,#pause .band{margin:5px 0 6px}.lead,#pK{font-size:15px;margin-bottom:6px}.opts button{min-height:44px;font-size:18px}.opts p{margin-bottom:6px;font-size:15px}#tk{display:none!important}#pause h2{font-size:30px}#pause{overflow:auto}#pick p{font-size:19px}#pick button{min-height:46px;font-size:20px}#fin{padding-block:14px}#fin h2{font-size:28px}#stages>header{margin-bottom:6px;padding-bottom:4px}#stages h2{font-size:20px}#part h2{font-size:50px}#part .band{margin:4px 0 8px}.skip{margin-top:8px}}
+#err{position:fixed;inset:auto 0 12% 0;text-align:center;color:var(--sand);padding:0 24px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#evt{position:fixed;z-index:30;inset:22vh 0 auto;margin:auto;width:fit-content;text-align:center;color:var(--sand);text-shadow:0 2px 14px #000e,0 0 4px #000c;pointer-events:none;opacity:0}#evt b{display:block;font:700 clamp(30px,4.6vw,60px)/1.2 'El Messiri',serif}#evt small{display:block;margin-top:.35em;font:400 clamp(15px,1.6vw,21px) 'IBM Plex Sans Arabic',sans-serif;color:var(--gold)}#evt b::after{content:'';display:block;width:3.2em;height:2px;margin:.3em auto 0;background:var(--clay)}#evt.on{animation:evt 3.4s ease forwards}@keyframes evt{0%{opacity:0;transform:translateY(8px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}
+#wd{position:fixed;inset:0;z-index:60;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(18px,5vh,56px) clamp(18px,6vw,96px);background:linear-gradient(90deg,#120a05e6,#120a05f7);color:var(--sand)}#wd.on{display:grid}#wd h2{font:600 34px/1.4 var(--kufi);margin:0}#wd header p{margin:4px 0 14px;color:var(--dim);font-size:16px}#wdL{list-style:none;margin:0;padding:0 0 0 10px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-content:start;scrollbar-width:thin}#wdL li{border:1px solid var(--line);padding:12px 14px;background:#f0e5d20a}#wdL b{font:600 21px/1.4 var(--kufi);color:var(--gold)}#wdL p{margin:4px 0 0;font-size:15px;line-height:1.6}#wd .back2{justify-self:start;margin-top:12px;min-height:46px;padding:0 22px;font:500 18px var(--kufi);color:var(--sand);background:none;border:1px solid var(--line);cursor:pointer}#wd .back2:is(:hover,:focus){background:var(--sand);color:var(--ink)}#cap .wk{font-size:12px;color:#ffffff99;margin-top:4px}#cap .wk kbd{font:600 11px var(--kufi);border:1px solid #ffffff55;border-radius:3px;padding:0 5px;margin-left:4px}#old{position:fixed;inset:0;z-index:60;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(18px,5vh,56px) clamp(18px,6vw,96px);background:linear-gradient(90deg,#120a05e6,#120a05f7);color:var(--sand)}#old.on{display:grid}#old h2{font:600 34px/1.4 var(--kufi);margin:0}#old header p{margin:4px 0 14px;color:var(--dim);font-size:16px}
+#oldL{list-style:none;margin:0;padding:0 0 0 10px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-content:start;scrollbar-width:thin}#oldL li{border:1px solid var(--line);padding:12px 14px;background:#f0e5d20a}#oldL b{font:600 21px/1.4 var(--kufi);color:var(--gold)}#oldL p{margin:4px 0 0;font-size:15px;line-height:1.6}#oldL .now{color:#fff;border-top:1px solid var(--line);padding-top:6px;margin-top:8px}#oldL .no{opacity:.45}#oldL .no b{color:var(--dim)}
+#old .back2{justify-self:start;margin-top:12px;min-height:46px;padding:0 22px;font:500 18px var(--kufi);color:var(--sand);background:none;border:1px solid var(--line);cursor:pointer}#old .back2:is(:hover,:focus){background:var(--sand);color:var(--ink)}
+#toast{position:fixed;z-index:29;top:16vh;left:0;right:0;margin:auto;width:fit-content;padding:10px 26px;text-align:center;color:var(--sand);background:#120a05cc;border-top:2px solid var(--clay);pointer-events:none;opacity:0;transition:opacity .4s}#toast.on{opacity:1}#toast b{display:block;font:600 24px/1.4 'El Messiri',serif;color:var(--gold)}#toast small{display:block;font-size:13.5px;color:var(--dim)}
+</style></head><body>
+<canvas id="c" tabindex="-1" aria-label="مشهد ثلاثي الأبعاد داخل بيت في مكة قديمًا"></canvas>
+<div id="lid"><i></i><i></i></div><div id="dot" class="off"></div><div id="ring"></div><div id="hint" aria-live="polite"></div><div id="mark" aria-hidden="true"><svg class="pin" viewBox="0 0 30 40"><path d="M15 39C12 31 2 24 2 14a13 13 0 0 1 26 0c0 10-10 17-13 25z" fill="#ffd58a" stroke="#3a2208" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#3a2208"/></svg><svg class="way" viewBox="-17 -17 34 34"><path d="M14 0L-8-11-3 0-8 11z" fill="#ffd58a" stroke="#3a2208" stroke-width="2" stroke-linejoin="round"/></svg><b></b></div><div id="task" role="status"></div><canvas id="fade" width="1" height="1" aria-hidden="true"></canvas><div id="cap"></div><div id="joy"><i></i></div>
+<button id="todo" hidden>المهمة</button>
+<button id="gear" hidden aria-label="الإعدادات"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+<div id="start"><div class="side"><div class="name"><h1>السيرة</h1><i class="band"></i><p class="lead" id="lead">يبدأ اليوم الأول في مكة، في عام الفيل</p></div>
+<div id="home" class="opts"><button id="go" disabled hidden>متابعة</button><button id="new" disabled>لعبة جديدة</button><button id="redoH" disabled hidden>إعادة مرحلة</button><button id="setH" disabled>الإعدادات</button></div>
+<div id="stages" class="opts" hidden><header><h2>إعادة مرحلة</h2><p>تقدمك محفوظ. بعد الإعادة ترجع له من «متابعة».</p></header><div id="dayl" role="tablist" aria-label="الأيام"></div><div id="days" tabindex="-1"></div><button class="back">رجوع</button></div>
+<div id="sure" class="opts" hidden><p>عندك لعبة محفوظة. اللعبة الجديدة تبدأ من أول يوم وتحل محلها.</p><button class="back">لا، خلّها</button><button id="yes">إيه، لعبة جديدة</button></div>
+<div id="pick" class="opts" hidden><p>من بتكون في القصة؟</p><button data-sex="f">أنثى</button><button data-sex="m">ذكر</button><button class="back">رجوع</button></div><div id="load"><div id="bar"></div></div></div>
+<footer><div id="hk"></div><div id="tk">يسار الشاشة للمشي، ويمينها للنظر. لمسة على الشيء للتفاعل، ولمستان للقفز.</div></footer></div>
+<div id="intro"><p>الأصوات في لعبتنا لرواة يحكون القصة، وليست أصوات الرسول ﷺ ولا أصحابه رضي الله عنهم.</p><button id="skipI" class="skip">تخطي <kbd>Enter</kbd></button></div>
+<div id="aya" aria-live="polite"></div>
+<div id="part" aria-live="polite"><small>صباح جديد</small><h2>بعد أربع سنين</h2><i class="band"></i><p>أقبل الربيع، وأهلك طالعين للبادية</p><button id="skipP" class="skip">تخطي <kbd>Enter</kbd></button></div>
+<div id="fin" role="dialog" aria-modal="true" aria-labelledby="fh" inert><header><p id="finD"></p><h2 id="fh">انتهى اليوم</h2><i class="band"></i><p>البيت والناس والبادية والقافلة والمهام متخيَّلة من حياة ذلك الزمن، وليست من السيرة.</p></header><section><h3>الأحاديث والآيات اللي سمعناها اليوم</h3><div id="finL" tabindex="0"><ul data-ep="1">
+<li>وُلد النبي ﷺ عام الفيل<a href="https://dorar.net/hadith/search?q=%D9%88%D9%84%D8%AF%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%D8%B9%D8%A7%D9%85%20%D8%A7%D9%84%D9%81%D9%8A%D9%84" target="_blank" rel="noopener">صحيح على شرط الشيخين، الألباني، السلسلة الصحيحة</a></li>
+<li>«ذاك يوم وُلدت فيه»، عن يوم الاثنين<a href="https://dorar.net/hadith/sharh/10835" target="_blank" rel="noopener">صحيح مسلم 1162</a></li>
+<li>النور الذي أضاءت منه قصور الشام<a href="https://dorar.net/hadith/sharh/92332" target="_blank" rel="noopener">صحيح، الألباني، صحيح الجامع 3451</a></li>
+<li>شكل الكعبة قبل أن تبنيها قريش<a href="https://dorar.net/h/kcVVem48" target="_blank" rel="noopener">صحيح، الدرر السنية</a></li></ul><ul data-ep="2" hidden>
+<li>شق صدر النبي ﷺ وهو صغير يلعب مع الغلمان<a href="https://dorar.net/hadith/sharh/227138" target="_blank" rel="noopener">صحيح مسلم 162</a></li>
+<li>«ما بعث الله نبيًّا إلا رعى الغنم»<a href="https://dorar.net/h/IWIf8Lfv" target="_blank" rel="noopener">صحيح البخاري 2262</a></li>
+<li>بعد المولد بأربع سنين<a href="https://dorar.net/history/event/2" target="_blank" rel="noopener">الموسوعة التاريخية في الدرر السنية: سنة 49 قبل الهجرة. وهذا تأريخ وليس من نص الحديث</a></li></ul>
+<ul data-ep="3" hidden>
+<li>كان زيد بن عمرو ينقذ البنات من القتل<a href="https://dorar.net/h/WiZ2KQ4S" target="_blank" rel="noopener">صحيح البخاري 3828 معلقًا، وصححه الذهبي</a></li>
+<li>«الشاة خلقها الله، وأنزل لها من السماء الماء»<a href="https://dorar.net/h/bpSGQTSr" target="_blank" rel="noopener">صحيح البخاري 3826</a></li>
+<li>كان أهل المدينة ينقصون الكيل، ثم أحسنوه بعد نزول الآيات<a href="https://dorar.net/h/M8S7Ie4n" target="_blank" rel="noopener">حسن، الألباني، صحيح الترغيب 1760</a></li>
+<li>تحريم وأد البنات<a href="https://dorar.net/h/NlUA21cX" target="_blank" rel="noopener">صحيح البخاري 2408</a></li>
+<li>سورة النحل ٥٨، والمطففين ١ إلى ٣، والتكوير ٨ و٩<a href="https://quran.com/ar/16/58" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="4" hidden>
+<li>السفينة، وبناء قريش للكعبة بحجارة الوادي<a href="https://dorar.net/h/kcVVem48" target="_blank" rel="noopener">حديث أبي الطفيل، صححه الذهبي</a></li>
+<li>كان النبي ﷺ والعباس ينقلان الحجارة<a href="https://dorar.net/h/jmERwnpj" target="_blank" rel="noopener">صحيح البخاري 3829</a></li>
+<li>الخلاف على الحجر الأسود، والثوب<a href="https://dorar.net/h/3XfkJU5p" target="_blank" rel="noopener">صححه الحاكم على شرط مسلم</a></li>
+<li>تركوا جزءًا من الكعبة في الحِجر، ورفعوا بابها<a href="https://dorar.net/h/KXWtygM9" target="_blank" rel="noopener">صحيح البخاري 7243</a></li>
+<li>الأزلام عند أهل الجاهلية<a href="https://dorar.net/h/03aziWsL" target="_blank" rel="noopener">صحيح البخاري 3352</a></li>
+<li>سورة المائدة ٩٠<a href="https://quran.com/ar/5/90" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="5" hidden>
+<li>بدء الوحي في غار حراء<a href="https://dorar.net/hadith/sharh/6299" target="_blank" rel="noopener">صحيح البخاري 6982</a></li>
+<li>«كلا، أبشر، فوالله لا يخزيك الله أبدًا»<a href="https://dorar.net/h/YxNpmuiB" target="_blank" rel="noopener">صحيح البخاري 4953</a></li>
+<li>سُئل ﷺ عن صوم الاثنين: «ذاك يوم وُلدت فيه، ويوم بُعثت، أو أُنزل عليّ فيه»<a href="https://dorar.net/hadith/sharh/10835" target="_blank" rel="noopener">صحيح مسلم 1162</a></li>
+<li>سورة العلق ١ إلى ٥<a href="https://quran.com/ar/96/1-5" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="6" hidden>
+<li>فتر الوحي ثم نزلت أول سورة المدثر<a href="https://dorar.net/h/vCUPNzw6" target="_blank" rel="noopener">صحيح البخاري 4924</a></li>
+<li>احتبس جبريل، فنزلت سورة الضحى<a href="https://dorar.net/h/jb93YiYs" target="_blank" rel="noopener">صحيح البخاري 1125</a></li>
+<li>نداء الصفا: «ما جربنا عليك إلا صدقًا»<a href="https://dorar.net/hadith/sharh/11050" target="_blank" rel="noopener">صحيح البخاري 4770</a></li></ul>
+<ul data-ep="7" hidden>
+<li>أذى المستضعفين، وبلال يقول: «أحد أحد»<a href="https://dorar.net/h/ntXGFW6u" target="_blank" rel="noopener">إسناده حسن، تخريج سير أعلام النبلاء</a></li>
+<li>«أبو بكر سيدنا، وأعتق سيدنا»<a href="https://dorar.net/h/sItckD1a" target="_blank" rel="noopener">صحيح البخاري 3754</a></li>
+<li>«إن بأرض الحبشة ملكًا لا يُظلم أحد عنده»<a href="https://dorar.net/h/NXNMbvci" target="_blank" rel="noopener">إسناده جيد، السلسلة الصحيحة 3190</a></li>
+<li>خبر أم سلمة رضي الله عنها مع النجاشي<a href="https://dorar.net/h/mYzI82ec" target="_blank" rel="noopener">الدرر السنية</a></li></ul>
+<ul data-ep="8" hidden>
+<li>تحالفت قريش وكنانة على بني هاشم وبني المطلب<a href="https://dorar.net/hadith/sharh/15407" target="_blank" rel="noopener">صحيح البخاري 1590</a></li></ul>
+<ul data-ep="9" hidden>
+<li>وفاة خديجة رضي الله عنها قبل الهجرة بثلاث سنين<small> صحيح البخاري 3896</small></li>
+<li>بشارتها ببيت في الجنة من قصب<a href="https://dorar.net/h/wvnrBJZH" target="_blank" rel="noopener">صحيح مسلم 2433</a></li>
+<li>ملك الجبال، ورجاء النبي ﷺ لقومه<a href="https://dorar.net/h/TL7XWHT8" target="_blank" rel="noopener">صحيح مسلم 1795</a></li></ul>
+<ul data-ep="10" hidden>
+<li>الإسراء والمعراج، وفرض الصلوات الخمس<a href="https://dorar.net/h/jwUaVu3q" target="_blank" rel="noopener">صحيح مسلم 162</a></li>
+<li>بيت المقدس جلاه الله له ﷺ لما كذبته قريش<a href="https://dorar.net/h/S03bGxuj" target="_blank" rel="noopener">صحيح البخاري 3886</a></li></ul>
+<ul data-ep="11" hidden>
+<li>دعوة النبي ﷺ الناس في مواسم الحج، وشروط البيعة<a href="https://dorar.net/hadith/sharh/148694" target="_blank" rel="noopener">مسند أحمد 14653</a></li>
+<li>بيعة العقبة، وخروجهم مستخفين كالقطا<a href="https://dorar.net/h/rsLcHLh9" target="_blank" rel="noopener">مسند أحمد 15798</a></li>
+<li>أول من قدم المدينة من المهاجرين<a href="https://dorar.net/h/MwOyIpid" target="_blank" rel="noopener">صحيح البخاري 4941</a></li></ul>
+<ul data-ep="12" hidden>
+<li>رؤيا دار الهجرة، والإذن بالخروج<a href="https://dorar.net/hadith/sharh/14838" target="_blank" rel="noopener">صحيح البخاري 3905</a></li>
+<li>نطاق أسماء رضي الله عنها، وغار ثور ثلاث ليال<a href="https://dorar.net/h/rEdnabOy" target="_blank" rel="noopener">صحيح البخاري 5807</a></li>
+<li>ما ظنك باثنين الله ثالثهما<a href="https://dorar.net/h/HkzhkjjW" target="_blank" rel="noopener">صحيح البخاري 3653</a></li>
+<li>خبر سراقة رضي الله عنه<a href="https://dorar.net/h/x9ZopMgH" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>انتظار أهل المدينة، وفرحهم بقدومه ﷺ<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li></ul>
+<ul data-ep="13" hidden>
+<li>«والله إنك لخير أرض الله»<a href="https://dorar.net/h/sNQrosp5" target="_blank" rel="noopener">صحيح الجامع 7089</a></li>
+<li>الأعمال بالنية<a href="https://dorar.net/h/Bkjjidcf" target="_blank" rel="noopener">صحيح البخاري 6689</a></li>
+<li>رؤيا الهجرة إلى أرض بها نخل<a href="https://dorar.net/h/7THNDdci" target="_blank" rel="noopener">صحيح البخاري 3622</a></li>
+<li>موضع المسجد وشراؤه وبناؤه<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>المسجد من لبن وجريد وخشب النخل<a href="https://dorar.net/h/SssVKhdH" target="_blank" rel="noopener">صحيح البخاري 446</a></li>
+<li>المهاجرون والأنصار والنخل<a href="https://dorar.net/h/HlTgikud" target="_blank" rel="noopener">صحيح البخاري 2325</a></li>
+<li>«اللهم حبب إلينا المدينة»<a href="https://dorar.net/h/HW2XLjdf" target="_blank" rel="noopener">صحيح البخاري 3926</a></li></ul>
+<ul data-ep="14" hidden>
+<li>نزول سورة المطففين في الكيل<a href="https://dorar.net/h/M8S7Ie4n" target="_blank" rel="noopener">صحيح الترغيب 1760</a></li>
+<li>بدء الأذان<a href="https://dorar.net/h/B7NblLZF" target="_blank" rel="noopener">صحيح البخاري 604</a></li></ul>
+<ul data-ep="15" hidden>
+<li>الصلاة نحو بيت المقدس ستة عشر أو سبعة عشر شهرًا<a href="https://dorar.net/h/EvBKBdsQ" target="_blank" rel="noopener">صحيح البخاري 399</a></li>
+<li>أهل قباء يستديرون إلى الكعبة<a href="https://dorar.net/h/OYJNttk7" target="_blank" rel="noopener">صحيح البخاري 4491</a></li>
+<li>«وفي يد أحدكم فسيلة»<a href="https://dorar.net/h/w8rbxyZG" target="_blank" rel="noopener">صحيح الجامع 1424</a></li></ul>
+<ul data-ep="16" hidden>
+<li>انتظار أهل المدينة في الحرة<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>الزبير يكسوهما ثياب بياض<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>«هذا جدكم الذي تنتظرون»<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>فرح أهل المدينة بقدومه ﷺ<a href="https://dorar.net/h/MwOyIpid" target="_blank" rel="noopener">صحيح البخاري 4941</a></li>
+<li>المسجد الذي أُسس على التقوى<a href="https://dorar.net/h/k8EhJe1m" target="_blank" rel="noopener">صحيح البخاري 3906</a></li>
+<li>نزوله ﷺ عند أبي أيوب<a href="https://dorar.net/h/WvJjEDYl" target="_blank" rel="noopener">صحيح مسلم 2053</a></li>
+<li>مرض أبي بكر وبلال<a href="https://dorar.net/h/HW2XLjdf" target="_blank" rel="noopener">صحيح البخاري 3926</a></li>
+<li>الدعاء للمدينة<a href="https://dorar.net/h/HW2XLjdf" target="_blank" rel="noopener">صحيح البخاري 3926</a></li>
+<li>المؤاخاة<a href="https://dorar.net/h/cKX7naQN" target="_blank" rel="noopener">صحيح البخاري 2048</a></li>
+<li>إسلام عبد الله بن سلام<a href="https://dorar.net/h/x3xJMXYM" target="_blank" rel="noopener">صحيح البخاري 3938</a></li>
+<li>أول مولود في الإسلام<a href="https://dorar.net/h/yz7yfDRT" target="_blank" rel="noopener">صحيح البخاري 3910</a></li></ul>
+<ul data-ep="17" hidden>
+<li>زكاة الفطر<a href="https://dorar.net/h/PZdOAsna" target="_blank" rel="noopener">صحيح البخاري 1504</a></li>
+<li>أهل الصفة أضياف الإسلام<a href="https://dorar.net/h/kvCXNQ8x" target="_blank" rel="noopener">صحيح البخاري 6452</a></li>
+<li>عدد الناس يوم بدر<a href="https://dorar.net/h/2Aa5M0IE" target="_blank" rel="noopener">صحيح مسلم 1763</a></li>
+<li>الغلامان يوم بدر<a href="https://dorar.net/h/W0JIpuej" target="_blank" rel="noopener">صحيح مسلم 1752</a></li>
+<li>«اللهم أنجز لي ما وعدتني»<a href="https://dorar.net/h/2Aa5M0IE" target="_blank" rel="noopener">صحيح مسلم 1763</a></li>
+<li>نزول الآية يوم بدر<a href="https://dorar.net/h/2Aa5M0IE" target="_blank" rel="noopener">صحيح مسلم 1763</a></li>
+<li>النصر يوم بدر<a href="https://dorar.net/h/scVkJYST" target="_blank" rel="noopener">صحيح البخاري 3986، وصحيح مسلم 1763</a></li>
+<li>أم حارثة<a href="https://dorar.net/h/umzAOIzr" target="_blank" rel="noopener">صحيح البخاري 2809</a></li>
+<li>سورة الأنفال ٩<a href="https://quran.com/ar/8/9" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="18" hidden>
+<li>«ردوا ولدها إليها»<a href="https://dorar.net/h/MP8FJJT9" target="_blank" rel="noopener">صحيح أبي داود 5268</a></li>
+<li>وصية الرماة يوم أُحد<a href="https://dorar.net/h/e0I6dQBY" target="_blank" rel="noopener">صحيح البخاري 3039</a></li>
+<li>سيف أبي دجانة<a href="https://dorar.net/h/4JDARN38" target="_blank" rel="noopener">صحيح مسلم 2470</a></li>
+<li>ترك الرماة أماكنهم<a href="https://dorar.net/h/e0I6dQBY" target="_blank" rel="noopener">صحيح البخاري 3039</a></li>
+<li>طلحة، وأنس بن النضر<a href="https://dorar.net/h/o8HgJVKu" target="_blank" rel="noopener">صحيح البخاري 4063 و2805</a></li>
+<li>النساء يسقين يوم أُحد<a href="https://dorar.net/h/EfM8raX3" target="_blank" rel="noopener">صحيح البخاري 2880</a></li>
+<li>شهداء أُحد<a href="https://dorar.net/h/Yr5hrK54" target="_blank" rel="noopener">صحيح البخاري 3986 و4072 و6448</a></li>
+<li>«جبل يحبنا ونحبه»<a href="https://dorar.net/h/0oFqNfSY" target="_blank" rel="noopener">صحيح البخاري 4084</a></li>
+<li>«اثبت أُحد»<a href="https://dorar.net/h/j2kNWJJu" target="_blank" rel="noopener">صحيح البخاري 3686</a></li>
+<li>«حسبنا الله ونعم الوكيل»<a href="https://dorar.net/h/ZVetgxD8" target="_blank" rel="noopener">صحيح البخاري 4563</a></li>
+<li>سورة آل عمران ١٦٩<a href="https://quran.com/ar/3/169" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="19" hidden>
+<li>رجز الخندق<a href="https://dorar.net/h/n24Lk3rO" target="_blank" rel="noopener">صحيح البخاري 2961</a></li>
+<li>صخرة الخندق<a href="https://dorar.net/h/zAFjEYIs" target="_blank" rel="noopener">صحيح البخاري 4101</a></li>
+<li>طعام جابر<a href="https://dorar.net/h/zAFjEYIs" target="_blank" rel="noopener">صحيح البخاري 4101</a></li>
+<li>الطعام القليل يكفي الجميع<a href="https://dorar.net/h/zAFjEYIs" target="_blank" rel="noopener">صحيح البخاري 4101</a></li>
+<li>حذيفة ليلة الأحزاب<a href="https://dorar.net/h/67x5s1G2" target="_blank" rel="noopener">صحيح مسلم 1788</a></li>
+<li>«نُصرت بالصبا»<a href="https://dorar.net/h/oa3WQsdC" target="_blank" rel="noopener">صحيح البخاري 1035</a></li>
+<li>سعد بن معاذ<a href="https://dorar.net/h/1uVuOqBw" target="_blank" rel="noopener">صحيح البخاري 463 و3803</a></li>
+<li>سورة الأحزاب ٩<a href="https://quran.com/ar/33/9" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="20" hidden>
+<li>أحسن الناس وأشجعهم وأجودهم<a href="https://dorar.net/h/JXvUpeaT" target="_blank" rel="noopener">صحيح البخاري 2820</a></li>
+<li>«يا أبا عمير ما فعل النغير»<a href="https://dorar.net/h/NyYvPFui" target="_blank" rel="noopener">صحيح البخاري 6129</a></li>
+<li>السلام على الصبيان، وخدمة أنس<a href="https://dorar.net/h/FucXdES2" target="_blank" rel="noopener">صحيح مسلم 2168، وصحيح البخاري 6038</a></li>
+<li>«من لا يرحم لا يُرحم»<a href="https://dorar.net/h/bZm4TbgY" target="_blank" rel="noopener">صحيح البخاري 5997</a></li>
+<li>حمل أمامة في الصلاة<a href="https://dorar.net/h/BJTS3Glg" target="_blank" rel="noopener">صحيح البخاري 516</a></li>
+<li>إطالة السجود للصغير<a href="https://dorar.net/h/eZvrxeXq" target="_blank" rel="noopener">تخريج مشكل الآثار 5580، إسناده صحيح</a></li>
+<li>«وهذا عيدنا»<a href="https://dorar.net/h/YPxrjOvv" target="_blank" rel="noopener">صحيح البخاري 952</a></li>
+<li>لعب عائشة مع صواحبها<a href="https://dorar.net/h/a6kLO2mX" target="_blank" rel="noopener">صحيح البخاري 6130</a></li>
+<li>فراشه ﷺ<a href="https://dorar.net/h/JnWCxaB6" target="_blank" rel="noopener">صحيح البخاري 6456 و5843</a></li>
+<li>كان في مهنة أهله<a href="https://dorar.net/h/kSCnk1GX" target="_blank" rel="noopener">صحيح البخاري 6039</a></li></ul>
+<ul data-ep="21" hidden>
+<li>الخروج إلى الحديبية<a href="https://dorar.net/h/3vIeE0IR" target="_blank" rel="noopener">صحيح البخاري 2731</a></li>
+<li>الماء في الركوة<a href="https://dorar.net/h/q6hnC9tO" target="_blank" rel="noopener">صحيح البخاري 3576</a></li>
+<li>الماء كفى الجميع<a href="https://dorar.net/h/q6hnC9tO" target="_blank" rel="noopener">صحيح البخاري 3576</a></li>
+<li>بيعة الشجرة<a href="https://dorar.net/h/gDpiVXeT" target="_blank" rel="noopener">صحيح البخاري 4154</a></li>
+<li>كتابة الصلح<a href="https://dorar.net/h/3vIeE0IR" target="_blank" rel="noopener">صحيح البخاري 2731</a></li>
+<li>مشورة أم سلمة<a href="https://dorar.net/h/3vIeE0IR" target="_blank" rel="noopener">صحيح البخاري 2731</a></li>
+<li>الفتح المبين<a href="https://dorar.net/h/pOBtIWuA" target="_blank" rel="noopener">صحيح البخاري 4834</a></li>
+<li>سورة الفتح ١٨<a href="https://quran.com/ar/48/18" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="22" hidden>
+<li>خاتم الفضة<a href="https://dorar.net/h/RKW2MLQR" target="_blank" rel="noopener">صحيح مسلم 2092</a></li>
+<li>هرقل يسأل أبا سفيان<a href="https://dorar.net/h/V1UqcGYb" target="_blank" rel="noopener">صحيح البخاري 7</a></li>
+<li>«ماذا يأمركم؟»<a href="https://dorar.net/h/V1UqcGYb" target="_blank" rel="noopener">صحيح البخاري 7</a></li>
+<li>كسرى يمزق الكتاب<a href="https://dorar.net/h/bCE16exO" target="_blank" rel="noopener">صحيح البخاري 7264</a></li>
+<li>راية خيبر<a href="https://dorar.net/h/HDeY9SWg" target="_blank" rel="noopener">صحيح البخاري 3702</a></li>
+<li>عودة جعفر من الحبشة<a href="https://dorar.net/h/oFl0AOPh" target="_blank" rel="noopener">صحيح البخاري 4230</a></li>
+<li>عمرة القضاء<a href="https://dorar.net/h/BBLy2g5H" target="_blank" rel="noopener">صحيح مسلم 1266</a></li>
+<li>إسلام خالد وعمرو<a href="https://dorar.net/h/Qd0vNkS8" target="_blank" rel="noopener">مجموع رسائل العلائي 2/280، صحيح</a></li>
+<li>خبر مؤتة<a href="https://dorar.net/h/1OPplsEK" target="_blank" rel="noopener">صحيح البخاري 1246</a></li></ul>
+<ul data-ep="23" hidden>
+<li>الجمل الشاكي<a href="https://dorar.net/h/Thp3oMvs" target="_blank" rel="noopener">تخريج المسند 1754، إسناده صحيح</a></li>
+<li>«ألا تتقي الله في هذه البهيمة»<a href="https://dorar.net/h/Thp3oMvs" target="_blank" rel="noopener">تخريج المسند 1754، إسناده صحيح</a></li>
+<li>عيادة الغلام<a href="https://dorar.net/h/8TLRdFd6" target="_blank" rel="noopener">صحيح البخاري 1356</a></li>
+<li>زاهر في السوق<a href="https://dorar.net/h/ct9cQNzh" target="_blank" rel="noopener">الإصابة 1/542، صحيح</a></li>
+<li>الأعرابي وجذبة الرداء<a href="https://dorar.net/h/3cjVgVBS" target="_blank" rel="noopener">صحيح البخاري 3149</a></li>
+<li>البردة المنسوجة<a href="https://dorar.net/h/NxSLLfNF" target="_blank" rel="noopener">صحيح البخاري 1277</a></li>
+<li>المطر من الجمعة إلى الجمعة<a href="https://dorar.net/h/EdgkMWVV" target="_blank" rel="noopener">صحيح البخاري 1016</a></li>
+<li>«اللهم على الآكام والظراب»<a href="https://dorar.net/h/EdgkMWVV" target="_blank" rel="noopener">صحيح البخاري 1016</a></li>
+<li>حنين الجذع<a href="https://dorar.net/h/PX547v5n" target="_blank" rel="noopener">صحيح البخاري 3585</a></li>
+<li>«لو لم أحتضنه لحن إلى يوم القيامة»<a href="https://dorar.net/h/DUXCy3Sr" target="_blank" rel="noopener">صحيح ابن ماجه 1170</a></li>
+<li>قدح اللبن<a href="https://dorar.net/h/kvCXNQ8x" target="_blank" rel="noopener">صحيح البخاري 6452</a></li>
+<li>أقراص أم سليم<a href="https://dorar.net/h/CI9Fy59J" target="_blank" rel="noopener">صحيح البخاري 6688</a></li>
+<li>نور الرجلين في الليل<a href="https://dorar.net/h/etUlvXLw" target="_blank" rel="noopener">صحيح البخاري 465</a></li></ul>
+<ul data-ep="24" hidden>
+<li>«ومن أغلق بابه فهو آمن»<a href="https://dorar.net/h/UiUUXYX2" target="_blank" rel="noopener">صحيح مسلم 1780</a></li>
+<li>دخول مكة<a href="https://dorar.net/h/ph8vXaqn" target="_blank" rel="noopener">صحيح البخاري 4290، وصحيح مسلم 1358</a></li>
+<li>ثلاث مئة وستون نصبًا<a href="https://dorar.net/h/xgTZ4xKY" target="_blank" rel="noopener">صحيح البخاري 2478</a></li>
+<li>مفتاح الكعبة<a href="https://dorar.net/h/JYsXIcvS" target="_blank" rel="noopener">صحيح مسلم 1329</a></li>
+<li>جوار أم هانئ<a href="https://dorar.net/h/qNZ9VlBS" target="_blank" rel="noopener">صحيح البخاري 6158</a></li>
+<li>«لا هجرة بعد الفتح»<a href="https://dorar.net/h/liwPwTHB" target="_blank" rel="noopener">صحيح البخاري 2825</a></li>
+<li>كلامه ﷺ للأنصار<a href="https://dorar.net/h/zHVii4sx" target="_blank" rel="noopener">صحيح البخاري 4330</a></li>
+<li>سورة الإسراء ٨١<a href="https://quran.com/ar/17/81" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="25" hidden>
+<li>غزوة تبوك<a href="https://dorar.net/h/O9Bi82ct" target="_blank" rel="noopener">صحيح البخاري 2948</a></li>
+<li>حديقة المرأة<a href="https://dorar.net/h/D8srLD3i" target="_blank" rel="noopener">صحيح البخاري 1481</a></li>
+<li>الريح في تبوك<a href="https://dorar.net/h/D8srLD3i" target="_blank" rel="noopener">صحيح البخاري 1481</a></li>
+<li>«كم جاء حديقتك»<a href="https://dorar.net/h/D8srLD3i" target="_blank" rel="noopener">صحيح البخاري 1481</a></li>
+<li>صدق كعب بن مالك<a href="https://dorar.net/h/OTx2BILm" target="_blank" rel="noopener">صحيح البخاري 4418</a></li>
+<li>«يا كعب بن مالك أبشر»<a href="https://dorar.net/h/OTx2BILm" target="_blank" rel="noopener">صحيح البخاري 4418</a></li>
+<li>ضمام بن ثعلبة<a href="https://dorar.net/h/QPGgH3Qa" target="_blank" rel="noopener">صحيح البخاري 63</a></li>
+<li>«آمنت بما جئت به»<a href="https://dorar.net/h/QPGgH3Qa" target="_blank" rel="noopener">صحيح البخاري 63</a></li>
+<li>الصلاة على النجاشي<a href="https://dorar.net/h/bsXoNh3T" target="_blank" rel="noopener">صحيح البخاري 3877</a></li>
+<li>وفاة إبراهيم<a href="https://dorar.net/h/dKKm2UCZ" target="_blank" rel="noopener">صحيح البخاري 1303</a></li>
+<li>كسوف الشمس<a href="https://dorar.net/h/eqCp8hXf" target="_blank" rel="noopener">صحيح البخاري 1043</a></li></ul>
+<ul data-ep="26" hidden>
+<li>خطبة حجة الوداع<a href="https://dorar.net/h/7jZrDAT6" target="_blank" rel="noopener">صحيح مسلم 1218</a></li>
+<li>من خطبة الوداع<a href="https://dorar.net/h/7jZrDAT6" target="_blank" rel="noopener">صحيح مسلم 1218</a></li>
+<li>«كتاب الله»<a href="https://dorar.net/h/7jZrDAT6" target="_blank" rel="noopener">صحيح مسلم 1218</a></li>
+<li>«اللهم اشهد»<a href="https://dorar.net/h/7jZrDAT6" target="_blank" rel="noopener">صحيح مسلم 1218</a></li>
+<li>نزول الآية يوم عرفة<a href="https://dorar.net/h/oRLMnLXw" target="_blank" rel="noopener">صحيح البخاري 7268</a></li>
+<li>«السكينة السكينة»<a href="https://dorar.net/h/7jZrDAT6" target="_blank" rel="noopener">صحيح مسلم 1218</a></li>
+<li>«ليبلغ الشاهد الغائب»<a href="https://dorar.net/h/4NAZosSS" target="_blank" rel="noopener">صحيح البخاري 67</a></li>
+<li>سورة المائدة ٣<a href="https://quran.com/ar/5/3" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+<ul data-ep="27" hidden>
+<li>سر فاطمة<a href="https://dorar.net/h/wPEfhGnC" target="_blank" rel="noopener">صحيح مسلم 2450</a></li>
+<li>«مروا أبا بكر يصلي بالناس»<a href="https://dorar.net/h/lOXdwVos" target="_blank" rel="noopener">صحيح البخاري 7303</a></li>
+<li>كشف الستر<a href="https://dorar.net/h/x6hejpgd" target="_blank" rel="noopener">صحيح البخاري 680</a></li>
+<li>«في الرفيق الأعلى»<a href="https://dorar.net/h/livKLJ6e" target="_blank" rel="noopener">صحيح البخاري 6510</a></li>
+<li>عمره ﷺ<a href="https://dorar.net/h/tT0jGMai" target="_blank" rel="noopener">صحيح مسلم 2348</a></li>
+<li>كلمة أبي بكر<a href="https://dorar.net/h/6JiyzGAn" target="_blank" rel="noopener">صحيح البخاري 1242</a></li>
+<li>أضاء منها كل شيء، ثم أظلم<a href="https://dorar.net/h/Hk7OZ0FT" target="_blank" rel="noopener">مختصر الشمائل 329، صححه الألباني</a></li>
+<li>«ما من مسلم يغرس غرسًا»<a href="https://dorar.net/h/0JlkbZzT" target="_blank" rel="noopener">صحيح البخاري 2320</a></li>
+<li>«بلغوا عني ولو آية»<a href="https://dorar.net/h/I31nZp4n" target="_blank" rel="noopener">صحيح البخاري 3461</a></li>
+<li>سورة آل عمران ١٤٤<a href="https://quran.com/ar/3/144" target="_blank" rel="noopener">القرآن الكريم، بتلاوة الشيخ ماهر المعيقلي</a></li></ul>
+</div></section><button id="finN" class="big main">صباح جديد</button></div>
+<div id="toast" aria-live="polite"></div><div id="wd" class="book" role="dialog" aria-modal="true" aria-labelledby="wdH" inert><header><h2 id="wdH">الكلمات</h2><i class="band"></i><p id="wdP"></p></header><ul id="wdL"></ul><button id="wdB" class="back2">رجوع</button></div><div id="old" role="dialog" aria-modal="true" aria-labelledby="oldH" inert><header><h2 id="oldH">أشياء زمان</h2><i class="band"></i><p id="oldP"></p></header><ul id="oldL"></ul><button id="oldB" class="back2">رجوع</button></div><div id="pause" role="dialog" aria-modal="true" aria-labelledby="pD" inert><div class="side"><h2 id="pD"></h2><i class="band"></i><p id="pT">مهمتك الآن</p><p id="pK"></p><div class="opts"><button id="pGo">متابعة اللعب</button><button id="pSet">الإعدادات</button><button id="oldO">أشياء زمان</button><button id="wdO">صفحة الكلمات</button><button id="redo">إعادة مرحلة</button><button id="quit">حفظ والخروج للبداية</button></div></div></div>
+<div id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" inert><header><h2 id="mt">الإعدادات</h2><nav role="tablist" aria-label="أقسام الإعدادات"></nav></header>
+<div id="list"></div><section id="info" aria-live="polite"><h3></h3><p></p><div id="demo" hidden><b><i>الراوي</i>كان الهلال رفيعًا فوق النخل.</b><p><em>رفيعًا:</em> نحيفًا</p></div><div id="kb" aria-hidden="true" hidden></div></section>
+<footer><button id="close">رجوع <kbd>Esc</kbd></button><span class="keys"><kbd>Q</kbd><kbd>E</kbd> تغيير القسم</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd> تنقل</span><span class="keys"><kbd>→</kbd><kbd>←</kbd> تعديل</span><button id="reset">رجّع إعدادات هذا القسم</button><p id="say" role="status"></p></footer></div>
+<p id="err" hidden>ما قدرنا نشغّل المشهد في هذا المتصفح. المتصفح المناسب: Chrome على الكمبيوتر، مع تحديث الصفحة.</p>
+<script src="models.js"></script><script src="game.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
